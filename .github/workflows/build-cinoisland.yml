@@ -27,6 +27,7 @@ jobs:
           - macos-26
           - macos-15-intel
           - macos-26-intel
+          - macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
