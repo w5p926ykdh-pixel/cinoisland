@@ -50,16 +50,21 @@ jobs:
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/CinoIsland.app"
           test -d "$APP_PATH"
+          rm -rf Payload output
           mkdir -p Payload output
-          cp -R "$APP_PATH" Payload/
-          cd Payload
-          zip -qr ../output/CinoIsland.ipa .
-          cd ..
+          cp -R "$APP_PATH" Payload/CinoIsland.app
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload output/CinoIsland.ipa
+          unzip -Z1 output/CinoIsland.ipa | grep -q '^Payload/CinoIsland.app/Info.plist
 
-      - name: Upload IPA
+          cp -R "$APP_PATH" output/CinoIsland.app
+          echo "Verified IPA contains Payload/CinoIsland.app"
+
+      - name: Upload IPA and app bundle
         uses: actions/upload-artifact@v4
         with:
           name: CinoIsland-IPA-${{ matrix.runner }}
-          path: output/CinoIsland.ipa
+          path: |
+            output/CinoIsland.ipa
+            output/CinoIsland.app/**
           if-no-files-found: error
           retention-days: 14
