@@ -56,6 +56,19 @@ jobs:
           cp -R "$APP_PATH" Payload/CinoIsland.app
           /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload output/CinoIsland.ipa
           unzip -Z1 output/CinoIsland.ipa | grep -q '^Payload/CinoIsland.app/Info.plist
+          cp -R "$APP_PATH" output/CinoIsland.app
+          echo "Verified IPA contains Payload/CinoIsland.app"
+
+      - name: Upload IPA and app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinoIsland-IPA-${{ matrix.runner }}
+          path: |
+            output/CinoIsland.ipa
+            output/CinoIsland.app/**
+          if-no-files-found: error
+          retention-days: 14
+
 
           cp -R "$APP_PATH" output/CinoIsland.app
           echo "Verified IPA contains Payload/CinoIsland.app"
