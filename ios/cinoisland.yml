@@ -45,10 +45,10 @@ targets:
         PRODUCT_NAME: CinoIslandWidget
         TARGETED_DEVICE_FAMILY: "2"
         GENERATE_INFOPLIST_FILE: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
     info:
       properties:
         CFBundleDisplayName: CinoIslandWidget
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
-        APPLICATION_EXTENSION_API_ONLY: YES
-        SKIP_INSTALL: YES
