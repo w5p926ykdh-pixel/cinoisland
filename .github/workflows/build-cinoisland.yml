@@ -44,15 +44,7 @@ jobs:
 
       - name: Build app
         run: |
-          xcodebuild \\
-            -project ios/CinoIsland.xcodeproj \\
-            -scheme CinoIsland \\
-            -configuration Release \\
-            -sdk iphoneos \\
-            -destination 'generic/platform=iOS' \\
-            -derivedDataPath build \\
-            CODE_SIGNING_ALLOWED=NO \\
-            build
+          xcodebuild -project ios/CinoIsland.xcodeproj -scheme CinoIsland -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
 
       - name: Package IPA
         run: |
