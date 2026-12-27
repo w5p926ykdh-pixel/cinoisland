@@ -190,7 +190,7 @@ struct ContentView: View {
                     SecureToken.save(appToken)
                     errorText = "Connection settings saved."
                 }
-                Text("Use a private backend that exposes POST /chat and returns { reply: "…" }. Keep provider credentials on that server, never in the app.")
+                Text("Use a private backend that exposes POST /chat and returns a reply field. Keep provider credentials on that server, never in the app.")
                     .font(.caption).foregroundStyle(.secondary)
             }
 
