@@ -44,11 +44,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.cino.CinoIsland.widget
         PRODUCT_NAME: CinoIslandWidget
         TARGETED_DEVICE_FAMILY: "2"
-        GENERATE_INFOPLIST_FILE: YES
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: CinoIslandWidget/Info.plist
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
-    info:
-      properties:
-        CFBundleDisplayName: CinoIslandWidget
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
